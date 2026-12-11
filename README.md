@@ -1,3 +1,59 @@
+## Model Specifications and Regression Summary
+
+Models include county and year fixed effects and county-clustered standard errors. X denotes the relevant socioeconomic, borrower and loan controls.
+
+```text
+Model 1: FinTechShare_ct = beta * Broadband_ct + gamma X_ct + countyFE_c + yearFE_t + error_ct
+Model 2: logit[P(Approval_i = 1)] = beta1 FinTech_i + beta2 Group_i
+         + beta3 (FinTech_i * Group_i) + gamma X_i + countyFE + yearFE
+Model 3: InterestRate_i = beta1 FinTech_i + group terms
+         + FinTech-by-group interactions + gamma X_i + countyFE + yearFE + error_i
+```
+
+Approval specifications evaluate low-income status and joint low-income/minority status separately. The pricing model allows the FinTech association to differ across borrower groups.
+
+| Selected coefficient | Estimate | Standard error | p-value |
+|---|---:|---:|---:|
+| Broadband availability → FinTech share | 0.0163 | 0.0031 | < .001 |
+| FinTech × low-income, approval logit | −0.0206 | See full regression output | .130 |
+| FinTech × joint low-income/minority, approval logit | 0.0936 | See full regression output | < .001 |
+| FinTech, pricing reference group (percentage points) | −0.1445 | 0.0056 | < .001 |
+
+This is a selected-coefficient summary, not the complete regression table. [Analysis notebook](Final_Thesis_Code.ipynb) · [HTML notebook export](Final_Thesis_Code.html) · [County-year regression dataset](regression_model1_county_year_2015_2024.csv).
+
+## Key Results at a Glance
+
+**Undergraduate thesis | Wen Zhang | Wenzhou-Kean University**
+
+| Analysis | Sample | Selected finding |
+|---|---:|---|
+| County-year panel, 2015–2024 | 31,345 | Broadband coefficient 0.0163 (SE 0.0031; p < .001) |
+| Approval regressions, 2015–2024 | 3,034,157 | Joint low-income/minority interaction +0.0936 (p < .001), on the log-odds scale |
+| Pricing regressions, 2018–2024 | 2,947,442 | Reference-group FinTech rate difference −14.45 basis points |
+
+The cleaned approval sample contains 3,034,177 applications; estimation excludes 20 records. These are observational associations, not causal effects.
+
+### Broadband and FinTech participation
+
+![Broadband and FinTech application share](thesis_broadband.png)
+
+A 10-percentage-point increase in broadband availability corresponds to a 0.163-percentage-point increase in FinTech application share, conditional on controls and fixed effects.
+
+### Approval differences across borrower groups
+
+![Predicted approval probabilities by borrower group](thesis_approval.png)
+
+The low-income interaction is not statistically significant (−0.0206; p = .130). The joint low-income/minority interaction is positive, while the combined FinTech association remains negative. The graph displays model-based predicted probabilities; interaction coefficients themselves are not percentage-point effects.
+
+### Mortgage pricing differences
+
+![FinTech minus non-FinTech mortgage interest rates](thesis_pricing.png)
+
+Conditional point estimates are −14.45 basis points for the reference group, −4.86 for low-income-only borrowers, and −7.70 for minority-only borrowers. Combined subgroup estimates require separate significance tests.
+
+---
+
+
 # digital-infrastructure-mortgage-access
 Research on digital infrastructure, FinTech mortgage lending, and disparities in mortgage access in the United States, 2015–2024.
 # Digital Infrastructure and Mortgage Access
