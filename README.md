@@ -1,25 +1,6 @@
-## Model Specifications and Regression Summary
+# Digital Infrastructure and Mortgage Access
 
-Models include county and year fixed effects and county-clustered standard errors. X denotes the relevant socioeconomic, borrower and loan controls.
-
-```text
-Model 1: FinTechShare_ct = beta * Broadband_ct + gamma X_ct + countyFE_c + yearFE_t + error_ct
-Model 2: logit[P(Approval_i = 1)] = beta1 FinTech_i + beta2 Group_i
-         + beta3 (FinTech_i * Group_i) + gamma X_i + countyFE + yearFE
-Model 3: InterestRate_i = beta1 FinTech_i + group terms
-         + FinTech-by-group interactions + gamma X_i + countyFE + yearFE + error_i
-```
-
-Approval specifications evaluate low-income status and joint low-income/minority status separately. The pricing model allows the FinTech association to differ across borrower groups.
-
-| Selected coefficient | Estimate | Standard error | p-value |
-|---|---:|---:|---:|
-| Broadband availability → FinTech share | 0.0163 | 0.0031 | < .001 |
-| FinTech × low-income, approval logit | −0.0206 | See full regression output | .130 |
-| FinTech × joint low-income/minority, approval logit | 0.0936 | See full regression output | < .001 |
-| FinTech, pricing reference group (percentage points) | −0.1445 | 0.0056 | < .001 |
-
-This is a selected-coefficient summary, not the complete regression table. [Analysis notebook](Final_Thesis_Code.ipynb) · [HTML notebook export](Final_Thesis_Code.html) · [County-year regression dataset](regression_model1_county_year_2015_2024.csv).
+*Evidence from FinTech Lending in the United States, 2015–2024*
 
 ## Key Results at a Glance
 
@@ -54,10 +35,36 @@ Conditional point estimates are −14.45 basis points for the reference group, �
 ---
 
 
-# digital-infrastructure-mortgage-access
-Research on digital infrastructure, FinTech mortgage lending, and disparities in mortgage access in the United States, 2015–2024.
-# Digital Infrastructure and Mortgage Access
-## Evidence from FinTech Lending in the United States, 2015–2024
+## Model Specifications and Regression Summary
+
+Models include county and year fixed effects and county-clustered standard errors. X denotes the relevant socioeconomic, borrower and loan controls.
+
+```text
+Model 1: FinTechShare_ct = beta * Broadband_ct + gamma X_ct + countyFE_c + yearFE_t + error_ct
+Model 2: logit[P(Approval_i = 1)] = beta1 FinTech_i + beta2 Group_i
+         + beta3 (FinTech_i * Group_i) + gamma X_i + countyFE + yearFE
+Model 3: InterestRate_i = beta1 FinTech_i + group terms
+         + FinTech-by-group interactions + gamma X_i + countyFE + yearFE + error_i
+```
+
+Approval specifications evaluate low-income status and joint low-income/minority status separately. The pricing model allows the FinTech association to differ across borrower groups.
+
+| Selected coefficient | Estimate | Standard error | p-value |
+|---|---:|---:|---:|
+| Broadband availability → FinTech share | 0.0163 | 0.0031 | < .001 |
+| FinTech × low-income, approval logit | −0.0206 | See full regression output | .130 |
+| FinTech × joint low-income/minority, approval logit | 0.0936 | See full regression output | < .001 |
+| FinTech, pricing reference group (percentage points) | −0.1445 | 0.0056 | < .001 |
+
+This is a selected-coefficient summary, not the complete regression table. [Analysis notebook](Final_Thesis_Code.ipynb) · [HTML notebook export](Final_Thesis_Code.html) · [County-year regression dataset](regression_model1_county_year_2015_2024.csv).
+
+
+---
+
+## Research Documentation
+
+
+
 
 **Wen Zhang**  
 Undergraduate Thesis, Economics  
